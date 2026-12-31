@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>For Ihssane</title>
+<meta name="theme-color" content="#030616">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="cccs">
+</head>
+<body>
+
+<!-- Night sky: moon + animated canvas (behind every page) -->
+<div class="moon" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- Floating music button (never autoplays) -->
+<button id="music" type="button" aria-label="Play music" aria-pressed="false">♪</button>
+<audio id="song" src="settings.mp3" loop preload="none"></audio>
+<div id="toast" role="status"></div>
+
+<main>
+  <!-- PAGE 1: password -->
+  <section class="page active" data-page="0">
+    <form class="card" id="lockForm" autocomplete="off" novalidate>
+      <svg class="lock" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="shackle" d="M20 30V20a12 12 0 0 1 24 0v10"/>
+        <rect x="13" y="29" width="38" height="28" rx="7"/>
+        <circle cx="32" cy="43" r="4"/>
+      </svg>
+      <h1>✨ Secret Gift ✨</h1>
+      <p>Enter the secret code</p>
+      <input id="code" type="password" inputmode="numeric" maxlength="8" placeholder="••••" aria-label="Secret code" enterkeyhint="go">
+      <button class="btn gold" type="submit">Unlock</button>
+      <div id="error" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- PAGE 2: New Year -->
+  <section class="page" data-page="1">
+    <div class="center">
+      <h2 class="date" id="date">01 / 01 / 2027</h2>
+      <p class="script big">Happy New Year Ihssane ❤️</p>
+      <p class="arabic" lang="ar" dir="rtl">كل عام وأنتِ بخير ❤️</p>
+    </div>
+    <nav><button class="btn gold" type="button" data-go="2">Open our story</button></nav>
+  </section>
+
+  <!-- PAGE 3: our story -->
+  <section class="page" data-page="2">
+    <h2 class="script title">ktbi li bghiti hna</h2>
+    <!-- To write the story permanently, use the STORY line at the top of script.js -->
+    <div id="story" class="story" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Our story" data-placeholder="Write our story here…"></div>
+    <nav>
+      <button class="btn" type="button" data-go="1">Previous</button>
+      <button class="btn gold" type="button" data-go="3">Next</button>
+    </nav>
+  </section>
+
+  <!-- PAGE 4: forever -->
+  <section class="page" data-page="3">
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+    <div class="center">
+      <h2 class="script title">When will our story end?</h2>
+      <p class="quote">akndhk men nytk ansaliw</p>
+      <p class="script big">Together Forever Inshallah ❤️</p>
+    </div>
+    <nav>
+      <button class="btn" type="button" data-go="2">Previous</button>
+      <button class="btn gold" type="button" data-go="4">One last thing</button>
+    </nav>
+  </section>
+
+  <!-- FINAL PAGE: build the heart from stars -->
+  <section class="page final" data-page="4">
+    <header>
+      <div class="hint">
+        <h2 class="script title">Gather the stars</h2>
+        <p>Drag a golden star to a glowing circle, or just tap it.</p>
+        <p id="count" aria-live="polite"></p>
+      </div>
+      <div class="reveal top">
+        <p class="script love">I Love You Ihssane ❤️</p>
+      </div>
+    </header>
+    <div id="stage"><canvas id="heart" aria-label="Stars you can drag to form a heart"></canvas></div>
+    <footer>
+      <div class="reveal bottom">
+        <p class="script big">Happy New Year 2027</p>
+        <p class="quote">Of all the stars in the sky, my heart chose you.</p>
+      </div>
+      <nav>
+        <button class="btn" type="button" data-go="3">Previous</button>
+        <button class="btn gold" type="button" id="help">Let the stars help</button>
+      </nav>
+    </footer>
+  </section>
+</main>
+
+<script src="pppt"></script>
+</body>
+</html>
